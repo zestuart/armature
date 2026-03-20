@@ -6,15 +6,17 @@
 > artifacts: review them, update them, and trust them only when they reflect reality.
 
 <!-- ============================================================
-     SECTIONS MARKED [SETUP] ARE POPULATED BY /init ON FIRST RUN.
-     RUN /init BEFORE STARTING DEVELOPMENT.
+     AUTO-INIT: If the Project Name below is "not yet configured",
+     this is a fresh Armature project. Immediately run the /init
+     skill before doing anything else. Do not wait for the user to
+     ask — start the interview as soon as the conversation begins.
      ============================================================ -->
 
 ## Project
 
 <!-- [SETUP] Project identity — filled by /init interview -->
 
-**Name**: _not yet configured — run /init_
+**Name**: _not yet configured_
 **Description**: _pending_
 **Domain**: _pending_
 **Repository**: _pending_

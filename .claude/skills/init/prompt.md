@@ -227,6 +227,29 @@ Read back the completed CLAUDE.md to verify it's coherent. Then summarise:
 - Credentials: [N keys in .env]
 - SAST: [ready / blocked — user needs to provide GEMINI_API_KEY before /deploy will work]
 
-Tell the user:
-> Your project is configured. Use `/test` after code changes, and `/deploy`
-> when you're ready to ship. I'll maintain the documentation as we work.
+Then introduce the available skills. This is the user's toolbox — make sure they
+know what they have:
+
+> **Your project is configured.** Here's what you can do now:
+>
+> **`/test`** — Run your test suite. Use this after making changes to check nothing
+> is broken. It runs your linter, type checker, and tests in one go, and will
+> suggest adding new tests as your code grows.
+>
+> **`/deploy`** — Ship to production. This runs all your tests, scans for security
+> vulnerabilities, checks your dependencies are declared, updates the changelog,
+> and asks for your explicit confirmation before pushing. Nothing reaches production
+> without passing every check.
+>
+> **`/sast`** — Run a full security scan of your entire codebase. This uses Google's
+> Gemini (a different AI) to review your code for vulnerabilities — a second pair of
+> eyes from a different perspective. Deploys include this automatically, but you can
+> run it any time.
+>
+> **`/fix`** — Use this when something is broken and you're not sure where to start.
+> It diagnoses the problem, checks for common issues (missing dependencies, environment
+> problems, git confusion), fixes what it can, and explains what happened in plain
+> language.
+>
+> I'll maintain the documentation, changelog, and lessons learned as we work. You
+> focus on building — I'll keep the housekeeping current.
