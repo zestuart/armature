@@ -127,7 +127,33 @@ EOF
 )"
 ```
 
-## Step 7 — Push
+## Step 7 — Confirm with user
+
+**This is a hard gate.** Do NOT push without explicit user confirmation.
+
+After committing, present a clear summary of what is about to go to production:
+
+> **Ready to deploy.** Here's what will be pushed:
+>
+> - Commit: `<hash>` — `<message>`
+> - Files changed: N
+> - Tests: passed
+> - SAST: clean
+> - Changelog: updated
+>
+> This push will trigger a production deployment. Shall I proceed?
+
+Wait for the user to explicitly confirm. Acceptable confirmations include clear
+affirmatives ("yes", "go", "push it", "deploy", "ship it", etc.).
+
+Do NOT interpret ambiguous responses as confirmation. If unsure, ask again.
+The user's explicit intent is what matters — a deployment cannot be undone as
+easily as a commit, and the person responsible for the production environment
+deserves the final say.
+
+## Step 8 — Push
+
+Only after the user has confirmed in Step 7.
 
 Push to the configured deploy branch:
 
@@ -138,7 +164,7 @@ git push origin <deploy-branch>
 If the push fails due to divergence, **do NOT force push**. Report the issue and
 ask the user how to proceed.
 
-## Step 8 — Monitor deployment (if configured)
+## Step 9 — Monitor deployment (if configured)
 
 If a monitoring command is configured in CLAUDE.md, run it once to check initial
 deployment status. Do NOT poll in a loop — report the status and note how the user
@@ -151,7 +177,7 @@ If CI/CD is configured, check the pipeline status:
 gh run list --limit 1
 ```
 
-## Step 9 — Post-deploy
+## Step 10 — Post-deploy
 
 1. Update `lessons.md` if anything unexpected happened during the deploy
 2. Report summary:
