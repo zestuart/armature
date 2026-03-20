@@ -5,6 +5,9 @@ user_invocable: true
 
 # /init — Project Initialisation
 
+**Model**: Use Opus for this skill. Architectural decisions made during initialisation
+shape the entire project — this is not the place to economise.
+
 Interview the user to configure their project for AI-assisted development. This skill
 runs once (or again if the user wants to reconfigure). It populates all `[SETUP]`
 sections in CLAUDE.md.

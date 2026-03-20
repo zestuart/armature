@@ -5,6 +5,9 @@ user_invocable: true
 
 # /test — Run Test Suite
 
+**Model**: Sonnet is fine for running tests. If troubleshooting failures, follow the
+escalation rule in CLAUDE.md: switch to Opus after two failed Sonnet attempts.
+
 Run the project's configured test suite. Report results clearly and concisely.
 
 ## Step 0 — Detect test configuration

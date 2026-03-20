@@ -56,6 +56,27 @@ guidelines — they are constraints.
    transferred, and compromised. One leaked key can mean unauthorised access,
    unexpected bills, or a full breach.
 
+## Model Selection
+
+Use the right model for the right task. This saves cost without sacrificing quality.
+
+| Task | Model | Why |
+|------|-------|-----|
+| Planning, architecture, design decisions | **Opus** | Strongest reasoning for structural choices |
+| Implementation, code generation | **Sonnet** | Fast, capable, cost-effective for writing code |
+| Troubleshooting, debugging | **Sonnet** | First attempt — most issues are straightforward |
+| Troubleshooting (2 failed attempts) | **Opus** | Escalate after two Sonnet failures — the problem needs deeper reasoning |
+| Code review, security analysis | **Opus** | Catches subtle issues that need careful thought |
+| Documentation, changelogs | **Sonnet** | Structured writing within established patterns |
+
+**Escalation rule**: When Sonnet fails to resolve an issue after two attempts, switch
+to Opus and remain on Opus until the problem is confirmed resolved. Do not bounce
+back to Sonnet mid-fix — context continuity matters when debugging complex issues.
+
+**Planning rule**: Always use Opus for `/init` interviews, architectural decisions, and
+any task that shapes the project's structure. The cost of a wrong architectural choice
+far exceeds the cost difference between models.
+
 ## Development Workflow
 
 Every change follows this sequence. No steps are optional.

@@ -6,6 +6,10 @@ user_invocable: true
 
 # /deploy — Deploy to Production
 
+**Model**: Sonnet for the mechanical steps (lint, test, commit, push). If pre-flight
+failures need debugging, follow the escalation rule in CLAUDE.md: switch to Opus
+after two failed Sonnet attempts.
+
 Deploy the current working tree to production. Every step exists to prevent a bad
 deployment. Skipping steps is not an option.
 
