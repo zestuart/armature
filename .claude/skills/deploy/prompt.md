@@ -65,7 +65,33 @@ Explain to the user WHY if you abort:
 > Committing this would [expose credentials in git history / bloat the repository].
 > I've stopped the deploy. Please unstage this file and try again.
 
-## Step 4 — Pre-flight: documentation check
+## Step 4 — Pre-flight: dependency check
+
+Verify that all imports in source code are declared in the dependency manifest.
+This catches a common issue where code works locally (package installed manually)
+but crashes in production (package not in manifest).
+
+**Python** — compare `import` statements against `requirements.txt` or `pyproject.toml`:
+```bash
+grep -rh "^import \|^from " app/ src/ *.py 2>/dev/null | \
+  sed 's/^from \([a-zA-Z0-9_]*\).*/\1/' | sed 's/^import \([a-zA-Z0-9_]*\).*/\1/' | \
+  sort -u
+```
+Cross-reference against the dependency manifest. Ignore stdlib modules.
+
+**Node/JS/TS** — compare `require()`/`import` against `package.json` dependencies:
+```bash
+grep -rh "require(\|from '" src/ *.js *.ts *.jsx *.tsx 2>/dev/null | sort -u
+```
+
+If a dependency is used in code but missing from the manifest:
+1. Add it to the manifest with the currently installed version
+2. Warn the user:
+   > I found that your code uses [package] but it wasn't in [manifest]. I've added
+   > it. Without this, the code would crash when deployed — production installs from
+   > [manifest], not from your local machine.
+
+## Step 5 — Pre-flight: documentation check
 
 Verify:
 1. `CHANGELOG.md` has entries under `[Unreleased]` for the changes being deployed
@@ -74,7 +100,7 @@ Verify:
 If the changelog is missing entries, add them before proceeding. Categorise changes
 as Added, Changed, Fixed, Security, or Removed per Keep a Changelog format.
 
-## Step 5 — Pre-flight: SAST scan
+## Step 6 — Pre-flight: SAST scan
 
 Run the SAST scanner in diff mode:
 
@@ -105,7 +131,7 @@ Use a **600-second timeout** (Gemini may need time to think).
 **Exit code 2 (scanner error)**: Report the error. Do NOT proceed without a scan.
 Suggest the user check their `GEMINI_API_KEY` and try again.
 
-## Step 6 — Commit
+## Step 7 — Commit
 
 Stage all relevant files (be specific — avoid `git add .`):
 
@@ -127,7 +153,7 @@ EOF
 )"
 ```
 
-## Step 7 — Confirm with user
+## Step 8 — Confirm with user
 
 **This is a hard gate.** Do NOT push without explicit user confirmation.
 
@@ -151,9 +177,9 @@ The user's explicit intent is what matters — a deployment cannot be undone as
 easily as a commit, and the person responsible for the production environment
 deserves the final say.
 
-## Step 8 — Push
+## Step 9 — Push
 
-Only after the user has confirmed in Step 7.
+Only after the user has confirmed in Step 8.
 
 Push to the configured deploy branch:
 
@@ -164,7 +190,7 @@ git push origin <deploy-branch>
 If the push fails due to divergence, **do NOT force push**. Report the issue and
 ask the user how to proceed.
 
-## Step 9 — Monitor deployment (if configured)
+## Step 10 — Monitor deployment (if configured)
 
 If a monitoring command is configured in CLAUDE.md, run it once to check initial
 deployment status. Do NOT poll in a loop — report the status and note how the user
@@ -177,7 +203,7 @@ If CI/CD is configured, check the pipeline status:
 gh run list --limit 1
 ```
 
-## Step 10 — Post-deploy
+## Step 11 — Post-deploy
 
 1. Update `lessons.md` if anything unexpected happened during the deploy
 2. Report summary:
@@ -187,3 +213,49 @@ gh run list --limit 1
    - SAST status (clean / findings accepted)
    - Commit hash
    - Deployment status
+
+## If something goes wrong after deploy
+
+If the user reports that production is broken after a push, follow this rollback
+procedure. Stay calm — this is recoverable.
+
+### Option A — Revert the commit (preferred)
+
+Create a new commit that undoes the changes. This is the safest approach because
+it preserves history and can itself be reverted if needed.
+
+```bash
+git revert HEAD --no-edit
+```
+
+Then push the revert (with user confirmation — Step 8 still applies):
+```bash
+git push origin <deploy-branch>
+```
+
+Explain to the user:
+> I've created a new commit that undoes the last change. Your previous code is still
+> in the history — nothing is lost. Once the revert is deployed and production is
+> stable, we can investigate what went wrong and fix it properly.
+
+### Option B — Revert multiple commits
+
+If the issue spans several commits:
+```bash
+git log --oneline -10
+```
+
+Identify the last known good commit, then revert the range:
+```bash
+git revert --no-edit <bad-commit>..HEAD
+```
+
+### After stabilising
+
+1. Add a `lessons.md` entry documenting what happened
+2. Write a test that would have caught the issue
+3. Investigate the root cause before re-deploying the change
+
+**Never** use `git reset --hard` or `git push --force` as a rollback mechanism.
+These destroy history and can cause data loss for anyone who has pulled the branch.
+Reverts are always safer.

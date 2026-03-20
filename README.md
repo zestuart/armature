@@ -14,6 +14,7 @@ building their first project.
 - **`/test`** — language-agnostic test runner that grows with your code
 - **`/deploy`** — pre-flight checks, SAST security scan, and deployment
 - **`/sast`** — static application security testing via Gemini 2.5 Pro
+- **`/fix`** — diagnose and fix problems when something breaks
 - **`sast_scan.py`** — zero-dependency security scanner (Python stdlib only)
 
 ## Quick start

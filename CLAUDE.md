@@ -268,3 +268,4 @@ _Run /init to configure._
 | `/test`   | Run the test suite (lint + type check + tests) |
 | `/deploy` | Pre-flight checks + SAST + commit + push + monitor |
 | `/sast`   | Full SAST scan of the entire codebase |
+| `/fix`    | Diagnose and fix problems — start here when something breaks |
