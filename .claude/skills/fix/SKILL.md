@@ -1,8 +1,7 @@
 ---
+name: fix
 description: "Diagnose and fix problems. Use when something is broken, confusing, or not working as expected."
-user_invocable: true
 ---
-
 # /fix — Diagnose and Fix
 
 **Model**: Start with Sonnet. If two attempts fail to resolve the issue, escalate to

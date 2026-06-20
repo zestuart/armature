@@ -1,8 +1,7 @@
 ---
+name: init
 description: "First-run project interview. Configures CLAUDE.md, .env, test structure, CI/CD, and deployment."
-user_invocable: true
 ---
-
 # /init — Project Initialisation
 
 **Model**: Use Opus for this skill. Architectural decisions made during initialisation

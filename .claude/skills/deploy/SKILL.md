@@ -1,9 +1,8 @@
 ---
+name: deploy
 description: "Deploy to production. Pre-flight checks, SAST scan, commit, push, and monitor."
 argument-hint: "[commit message (optional)]"
-user_invocable: true
 ---
-
 # /deploy — Deploy to Production
 
 **Model**: Sonnet for the mechanical steps (lint, test, commit, push). If pre-flight
